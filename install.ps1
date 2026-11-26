@@ -52,16 +52,20 @@ try {
   Invoke-WebRequest -Uri "$Download/$Version/$ZipName" -OutFile $ZipPath -UseBasicParsing
 
   Note 'Downloading checksums.txt'
-  $Sums = (Invoke-WebRequest -Uri "$Download/$Version/checksums.txt" -UseBasicParsing).Content
-  if ($Sums.Length -gt 0 -and [int][char]$Sums[0] -eq 0xFEFF) { $Sums = $Sums.Substring(1) }
+  $SumsPath = Join-Path $Tmp 'checksums.txt'
+  Invoke-WebRequest -Uri "$Download/$Version/checksums.txt" -OutFile $SumsPath -UseBasicParsing
   $Expected = $null
-  foreach ($Line in ($Sums -split '\r?\n')) {
-    $Parts = $Line.Trim() -split '\s+'
-    if ($Parts.Count -lt 2) { continue }
-    $Name = $Parts[-1].TrimStart('*')
-    if ($Name -eq $ZipName) { $Expected = $Parts[0].ToLowerInvariant() }
+  foreach ($Line in [System.IO.File]::ReadAllLines($SumsPath)) {
+    $Trimmed = $Line.Trim().TrimStart([char]0xFEFF)
+    if ($Trimmed.EndsWith($ZipName)) {
+      $Expected = $Trimmed.Split(@(' ', "`t"), [System.StringSplitOptions]::RemoveEmptyEntries)[0].ToLowerInvariant()
+    }
   }
-  if (-not $Expected) { throw "install.ps1: no checksum entry for $ZipName" }
+  if (-not $Expected) {
+    $Preview = [System.IO.File]::ReadAllText($SumsPath)
+    if ($Preview.Length -gt 180) { $Preview = $Preview.Substring(0, 180) }
+    throw "install.ps1: no checksum entry for $ZipName. checksums preview: $Preview"
+  }
   $Actual = (Get-FileHash -Algorithm SHA256 -Path $ZipPath).Hash.ToLowerInvariant()
   if ($Actual -ne $Expected) { throw "install.ps1: checksum mismatch: expected $Expected got $Actual" }
 
