@@ -57,8 +57,8 @@ try {
   $Expected = $null
   foreach ($Line in [System.IO.File]::ReadAllLines($SumsPath)) {
     $Trimmed = $Line.Trim().TrimStart([char]0xFEFF)
-    if ($Trimmed.EndsWith($ZipName)) {
-      $Expected = $Trimmed.Split(@(' ', "`t"), [System.StringSplitOptions]::RemoveEmptyEntries)[0].ToLowerInvariant()
+    if ($Trimmed.Length -ge 64 -and $Trimmed.EndsWith($ZipName)) {
+      $Expected = $Trimmed.Substring(0, 64).ToLowerInvariant()
     }
   }
   if (-not $Expected) {
