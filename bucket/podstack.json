@@ -1,16 +1,16 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "CLI for the Podstack GPU cloud and inference platform",
   "homepage": "https://podstack.ai",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.1.0/podstack_windows_amd64.zip",
-      "hash": "87f626cb34edc145f684a066dabca7e454e2291332731380a10f4d15ac6e4a0c"
+      "url": "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.2.0/podstack_windows_amd64.zip",
+      "hash": "1c2a67f4ea7ec4b9d1d917ec659a34f93881152635b7c6107dabc35055a69f9a"
     },
     "arm64": {
-      "url": "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.1.0/podstack_windows_arm64.zip",
-      "hash": "2236670c136c575ef535176e4a22fb5f67b71b17ebf74589ca6fe300259dfa90"
+      "url": "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.2.0/podstack_windows_arm64.zip",
+      "hash": "bb111b9b26678ae50f7bbfa570c21864acf34ddcbb7fcdd328e252b1469015fd"
     }
   },
   "bin": "podstack.exe"

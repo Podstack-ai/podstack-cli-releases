@@ -2,15 +2,33 @@
 #
 #   irm https://github.com/Podstack-ai/podstack-cli-releases/releases/latest/download/install.ps1 | iex
 #
+# Install and connect an agent in the same command:
+#
+#   $env:PODSTACK_CONNECT='claude'; irm https://github.com/Podstack-ai/podstack-cli-releases/releases/latest/download/install.ps1 | iex
+#
 # Installs podstack.exe to %LOCALAPPDATA%\Podstack\bin and adds that
 # directory to the user PATH.
 #
 # Environment:
-#   PODSTACK_VERSION      tag to install, e.g. v1.1.0 (default: latest release)
+#   PODSTACK_VERSION      tag to install, e.g. v1.2.0 (default: latest release)
 #   PODSTACK_INSTALL_DIR  install directory
+#   PODSTACK_CONNECT      agent to connect after install (claude, claude-desktop, codex, cursor, gemini, grok, or all)
 
 $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$Connect = [string]$env:PODSTACK_CONNECT
+$argv = @()
+if ($MyInvocation.UnboundArguments) { $argv = @($MyInvocation.UnboundArguments) }
+elseif ($args) { $argv = @($args) }
+for ($i = 0; $i -lt $argv.Count; $i++) {
+  $item = [string]$argv[$i]
+  if ($item -eq '--connect' -and ($i + 1) -lt $argv.Count) {
+    $Connect = [string]$argv[$i + 1]
+  } elseif ($item -like '--connect=*') {
+    $Connect = $item.Substring(10)
+  }
+}
 
 $Repo = 'Podstack-ai/podstack-cli-releases'
 $Api = "https://api.github.com/repos/$Repo"
@@ -95,4 +113,14 @@ if (-not $Already) {
 $env:Path = "$Dest;" + $env:Path
 
 Note "Installed: $(Join-Path $Dest 'podstack.exe')"
-& (Join-Path $Dest 'podstack.exe') version
+$ExePath = Join-Path $Dest 'podstack.exe'
+& $ExePath version
+if (-not [string]::IsNullOrWhiteSpace($Connect)) {
+  Note "Connecting $Connect"
+  if ($Connect -eq 'all') {
+    & $ExePath agent connect --all
+  } else {
+    & $ExePath agent connect $Connect
+  }
+  if ($LASTEXITCODE -ne 0) { throw "install.ps1: podstack agent connect failed ($LASTEXITCODE)" }
+}

@@ -6,9 +6,14 @@
 #
 #   curl -fsSL https://github.com/Podstack-ai/podstack-cli-releases/releases/latest/download/install.sh | sh
 #
+# Install and connect an agent (or "all") in the same command:
+#
+#   curl -fsSL https://github.com/Podstack-ai/podstack-cli-releases/releases/latest/download/install.sh | sh -s -- --connect claude
+#
 # Environment:
-#   PODSTACK_VERSION      tag to install, e.g. v1.1.0 (default: latest release)
+#   PODSTACK_VERSION      tag to install, e.g. v1.2.0 (default: latest release)
 #   PODSTACK_INSTALL_DIR  install directory (default: /usr/local/bin or ~/.local/bin)
+#   PODSTACK_CONNECT      agent to connect after install (claude, claude-desktop, codex, cursor, gemini, grok, or all)
 
 set -eu
 
@@ -18,6 +23,25 @@ GH_DL="https://github.com/${REPO}/releases/download"
 
 err() { printf 'install.sh: %s\n' "$*" >&2; exit 1; }
 note() { printf '==> %s\n' "$*"; }
+
+CONNECT=${PODSTACK_CONNECT:-}
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --connect)
+      [ $# -ge 2 ] || err "--connect requires an agent name or all"
+      CONNECT=$2
+      shift 2
+      ;;
+    --connect=*)
+      CONNECT=${1#--connect=}
+      [ -n "$CONNECT" ] || err "--connect requires an agent name or all"
+      shift
+      ;;
+    *)
+      err "unknown argument: $1"
+      ;;
+  esac
+done
 
 uname_s=$(uname -s 2>/dev/null || echo unknown)
 uname_m=$(uname -m 2>/dev/null || echo unknown)
@@ -125,3 +149,13 @@ case ":${PATH}:" in
 esac
 
 "${INSTALL_DIR}/podstack" version
+
+if [ -n "$CONNECT" ]; then
+  export PATH="${INSTALL_DIR}:${PATH}"
+  note "Connecting ${CONNECT}"
+  if [ "$CONNECT" = "all" ]; then
+    "${INSTALL_DIR}/podstack" agent connect --all
+  else
+    "${INSTALL_DIR}/podstack" agent connect "$CONNECT"
+  fi
+fi
