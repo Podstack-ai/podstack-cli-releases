@@ -53,11 +53,13 @@ try {
 
   Note 'Downloading checksums.txt'
   $Sums = (Invoke-WebRequest -Uri "$Download/$Version/checksums.txt" -UseBasicParsing).Content
+  if ($Sums.Length -gt 0 -and [int][char]$Sums[0] -eq 0xFEFF) { $Sums = $Sums.Substring(1) }
   $Expected = $null
   foreach ($Line in ($Sums -split '\r?\n')) {
-    if ($Line -match '^\s*([0-9A-Fa-f]+)\s+\*?(\S+)\s*$' -and $Matches[2] -eq $ZipName) {
-      $Expected = $Matches[1].ToLowerInvariant()
-    }
+    $Parts = $Line.Trim() -split '\s+'
+    if ($Parts.Count -lt 2) { continue }
+    $Name = $Parts[-1].TrimStart('*')
+    if ($Name -eq $ZipName) { $Expected = $Parts[0].ToLowerInvariant() }
   }
   if (-not $Expected) { throw "install.ps1: no checksum entry for $ZipName" }
   $Actual = (Get-FileHash -Algorithm SHA256 -Path $ZipPath).Hash.ToLowerInvariant()
