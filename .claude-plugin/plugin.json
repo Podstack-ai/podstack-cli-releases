@@ -1,0 +1,20 @@
+{
+  "name": "podstack",
+  "displayName": "Podstack",
+  "version": "1.1.0",
+  "description": "Provision Podstack GPUs, jobs, and inference. The server uses the Podstack CLI login and never stores an API key.",
+  "author": {
+    "name": "Podstack",
+    "url": "https://podstack.ai"
+  },
+  "homepage": "https://podstack.ai/agents.md",
+  "repository": "https://github.com/Podstack-ai/podstack-cli-releases",
+  "license": "MIT",
+  "keywords": ["gpu", "inference", "podstack"],
+  "mcpServers": {
+    "podstack": {
+      "command": "podstack",
+      "args": ["mcp", "serve"]
+    }
+  }
+}

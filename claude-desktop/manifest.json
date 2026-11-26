@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.2",
+  "name": "podstack",
+  "display_name": "Podstack",
+  "version": "1.1.0",
+  "description": "GPU instances, jobs, and inference on Podstack. Uses the Podstack CLI already installed on this machine. Does not store an API key.",
+  "author": {
+    "name": "Podstack",
+    "url": "https://podstack.ai"
+  },
+  "homepage": "https://podstack.ai/agents.md",
+  "server": {
+    "type": "binary",
+    "entry_point": "podstack",
+    "mcp_config": {
+      "command": "podstack",
+      "args": ["mcp", "serve"]
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["darwin", "win32", "linux"]
+  },
+  "tools": [
+    {"name": "list_gpus"},
+    {"name": "list_rates"},
+    {"name": "create_instance"},
+    {"name": "list_instances"},
+    {"name": "get_instance"},
+    {"name": "terminate_instance"},
+    {"name": "exec_command"},
+    {"name": "upload_file"},
+    {"name": "download_file"},
+    {"name": "list_models"},
+    {"name": "run_inference"},
+    {"name": "chat"},
+    {"name": "balance"},
+    {"name": "list_jobs"},
+    {"name": "submit_job"},
+    {"name": "cancel_job"},
+    {"name": "job_logs"},
+    {"name": "list_functions"},
+    {"name": "list_endpoints"},
+    {"name": "create_endpoint"},
+    {"name": "delete_endpoint"}
+  ]
+}

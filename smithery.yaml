@@ -1,0 +1,12 @@
+# Smithery stopped self-serve publishing on 2026-10-31.
+# This file is the config we would have submitted. See public/README.md.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |
+    (config) => ({ command: 'podstack', args: ['mcp', 'serve'] })
+build:
+  dockerfile: docker/Dockerfile
+  dockerBuildPath: .

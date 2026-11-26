@@ -1,0 +1,17 @@
+{
+  "name": "podstack",
+  "description": "Podstack GPU cloud and inference for coding agents.",
+  "owner": {
+    "name": "Podstack",
+    "url": "https://podstack.ai"
+  },
+  "plugins": [
+    {
+      "name": "podstack",
+      "source": "./",
+      "description": "Provision Podstack GPUs, jobs, and inference from Claude Code.",
+      "version": "1.1.0",
+      "homepage": "https://podstack.ai/agents.md"
+    }
+  ]
+}

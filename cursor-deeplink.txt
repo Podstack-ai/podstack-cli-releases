@@ -1,0 +1,1 @@
+cursor://anysphere.cursor-deeplink/mcp/install?name=podstack&config=eyJhcmdzIjpbIm1jcCIsInNlcnZlIl0sImNvbW1hbmQiOiJwb2RzdGFjayJ9
