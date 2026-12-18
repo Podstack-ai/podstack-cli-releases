@@ -1,28 +1,28 @@
 class Podstack < Formula
   desc "CLI for the Podstack GPU cloud and inference platform"
   homepage "https://podstack.ai"
-  version "1.4.0"
+  version "1.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.4.0/podstack_darwin_arm64.tar.gz"
-      sha256 "eeeb1a8c29e9c80c707cebffd973949d54e51c268a0ae5e503fc2921eced8258"
+      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.5.0/podstack_darwin_arm64.tar.gz"
+      sha256 "68d914d7cc119838c9cc79848bcb1b5654846dd0213f0c7fb422a63ffe876a1d"
     end
     on_intel do
-      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.4.0/podstack_darwin_amd64.tar.gz"
-      sha256 "e00a7508855ea58ef39be54aaf6d5869a7a4903e67e829d800290c25ff2bd65f"
+      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.5.0/podstack_darwin_amd64.tar.gz"
+      sha256 "05970c0d372bbb5e3fef5d39f10100e5ae3df6499be5bdcb7e3bb2c66049a82b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.4.0/podstack_linux_arm64.tar.gz"
-      sha256 "5243acf881392f3fe9e8776307db8c287e809cbc7d680ea97dda24c96b3d2fef"
+      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.5.0/podstack_linux_arm64.tar.gz"
+      sha256 "736c3de2ca2730cc5ef8410045cff31a90a3bc1f13a15337e6effa747107f640"
     end
     on_intel do
-      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.4.0/podstack_linux_amd64.tar.gz"
-      sha256 "753ed53df022fee24522ed38413860b45aa7c8d638c76957416f70e5199f29e3"
+      url "https://github.com/Podstack-ai/podstack-cli-releases/releases/download/v1.5.0/podstack_linux_amd64.tar.gz"
+      sha256 "070fff81267d01c44c8d145df0e804a4eed1618c1e4d348bb9912528e1ed40df"
     end
   end
 
@@ -31,6 +31,6 @@ class Podstack < Formula
   end
 
   test do
-    assert_match "1.4.0", shell_output("#{bin}/podstack version")
+    assert_match "1.5.0", shell_output("#{bin}/podstack version")
   end
 end
